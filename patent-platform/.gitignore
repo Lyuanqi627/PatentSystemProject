@@ -1,0 +1,29 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+*.jar
+*.war
+*.log
+*.DS_Store
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+.vscode/
+
+# Node
+node_modules/
+dist/
+
+# Docker
+docker/mysql/init/*.sql
+!docker/mysql/init/01_schema.sql
+
+# Generated
+patent-generator-output/
+
+# Env
+.env.local
+.env.*.local
+*.log

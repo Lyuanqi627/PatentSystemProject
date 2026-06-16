@@ -1,0 +1,41 @@
+.app-layout {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+
+  .sidebar-container {
+    width: $sidebar-width;
+    background: $sidebar-bg;
+    transition: width 0.28s;
+    overflow: hidden;
+    flex-shrink: 0;
+
+    &.collapsed {
+      width: $sidebar-collapsed-width;
+    }
+  }
+
+  .main-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .header {
+    height: $header-height;
+    background: $header-bg;
+    border-bottom: 1px solid $border-color;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    flex-shrink: 0;
+  }
+
+  .app-main {
+    flex: 1;
+    padding: 16px;
+    background: $bg-color;
+    overflow-y: auto;
+  }
+}

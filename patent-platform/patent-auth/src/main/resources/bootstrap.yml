@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: patent-auth
+  cloud:
+    nacos:
+      config:
+        server-addr: ${NACOS_HOST:localhost}:8848
+        file-extension: yaml
+        namespace: patent-dev
+      discovery:
+        server-addr: ${NACOS_HOST:localhost}:8848
+        namespace: patent-dev

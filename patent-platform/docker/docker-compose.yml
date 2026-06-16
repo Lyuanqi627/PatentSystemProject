@@ -1,0 +1,136 @@
+version: "3.8"
+
+# =============================================================
+# 嵙专利知识产权信息智慧服务平台 - 开发环境一键启动
+# =============================================================
+# 使用方式：
+#   docker compose up -d
+#   docker compose down
+# =============================================================
+
+networks:
+  patent-network:
+    driver: bridge
+
+services:
+
+  # ---------- MySQL ----------
+  mysql:
+    image: mysql:8.0
+    container_name: patent-mysql
+    restart: unless-stopped
+    networks:
+      - patent-network
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: patent_platform
+      MYSQL_CHARACTER_SET_SERVER: utf8mb4
+      MYSQL_COLLATION_SERVER: utf8mb4_unicode_ci
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./mysql/init:/docker-entrypoint-initdb.d
+    command:
+      --default-authentication-plugin=mysql_native_password
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --max_allowed_packet=128M
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ---------- Redis ----------
+  redis:
+    image: redis:7-alpine
+    container_name: patent-redis
+    restart: unless-stopped
+    networks:
+      - patent-network
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    command: redis-server --requirepass patent123 --appendonly yes
+    healthcheck:
+      test: [ "CMD", "redis-cli", "-a", "patent123", "ping" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ---------- Nacos ----------
+  nacos:
+    image: nacos/nacos-server:v2.3.2
+    container_name: patent-nacos
+    restart: unless-stopped
+    networks:
+      - patent-network
+    ports:
+      - "8848:8848"
+      - "9848:9848"
+    environment:
+      MODE: standalone
+      MYSQL_SERVICE_HOST: mysql
+      MYSQL_SERVICE_DB_NAME: patent_platform
+      MYSQL_SERVICE_USER: root
+      MYSQL_SERVICE_PASSWORD: root123
+      MYSQL_SERVICE_PORT: 3306
+      JVM_XMS: 256m
+      JVM_XMX: 512m
+      NACOS_AUTH_ENABLE: "true"
+      NACOS_AUTH_TOKEN: "SecretKey012345678901234567890123456789"
+      NACOS_AUTH_IDENTITY_KEY: "nacos"
+      NACOS_AUTH_IDENTITY_VALUE: "nacos"
+    volumes:
+      - nacos-data:/home/nacos/data
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  # ---------- MinIO ----------
+  minio:
+    image: minio/minio:RELEASE.2024-06-13T22-53-53Z
+    container_name: patent-minio
+    restart: unless-stopped
+    networks:
+      - patent-network
+    ports:
+      - "9000:9000"   # API
+      - "9001:9001"   # Console
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin123
+    volumes:
+      - minio-data:/data
+    command: server /data --console-address ":9001"
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:9000/minio/health/live" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ---------- (可选) Elasticsearch ----------
+  # elasticsearch:
+  #   image: elasticsearch:8.13.4
+  #   container_name: patent-es
+  #   restart: unless-stopped
+  #   networks:
+  #     - patent-network
+  #   ports:
+  #     - "9200:9200"
+  #     - "9300:9300"
+  #   environment:
+  #     discovery.type: single-node
+  #     xpack.security.enabled: "false"
+  #     ES_JAVA_OPTS: "-Xms512m -Xmx512m"
+  #   volumes:
+  #     - es-data:/usr/share/elasticsearch/data
+
+volumes:
+  mysql-data:
+  redis-data:
+  nacos-data:
+  minio-data:
+  # es-data:

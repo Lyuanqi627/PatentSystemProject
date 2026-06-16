@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir *)",
+      "Bash(mkdir -p patent-platform/.github/workflows patent-platform/docs/api patent-platform/docs/architecture patent-platform/docs/database patent-platform/k8s)",
+      "Bash(mkdir -p patent-platform/patent-gateway/src/main/java/com/patent/gateway patent-platform/patent-gateway/src/main/resources patent-platform/patent-gateway/src/test)",
+      "Bash(mkdir -p patent-platform/patent-auth/src/main/java/com/patent/auth/controller patent-platform/patent-auth/src/main/java/com/patent/auth/service patent-platform/patent-auth/src/main/java/com/patent/auth/domain patent-platform/patent-auth/src/main/java/com/patent/auth/infrastructure patent-platform/patent-auth/src/main/resources patent-platform/patent-auth/src/test)",
+      "Bash(mkdir -p patent-platform/patent-system/src/main/java/com/patent/system/controller patent-platform/patent-system/src/main/java/com/patent/system/service patent-platform/patent-system/src/main/java/com/patent/system/domain patent-platform/patent-system/src/main/java/com/patent/system/infrastructure patent-platform/patent-system/src/main/resources patent-platform/patent-system/src/test)",
+      "Bash(mkdir -p patent-platform/patent-patent/src/main/java/com/patent/patent/application patent-platform/patent-patent/src/main/java/com/patent/patent/domain patent-platform/patent-patent/src/main/java/com/patent/patent/infrastructure patent-platform/patent-patent/src/main/java/com/patent/patent/interfaces patent-platform/patent-patent/src/main/resources patent-platform/patent-patent/src/test)"
+    ]
+  }
+}

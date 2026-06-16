@@ -1,0 +1,45 @@
+server:
+  port: 8800
+
+spring:
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowed-origin-patterns: "*"
+            allowed-methods: "*"
+            allowed-headers: "*"
+            allow-credentials: true
+      routes:
+        # 认证服务
+        - id: patent-auth
+          uri: lb://patent-auth
+          predicates:
+            - Path=/api/auth/**
+          filters:
+            - StripPrefix=1
+
+        # 专利服务
+        - id: patent-patent
+          uri: lb://patent-patent
+          predicates:
+            - Path=/api/patent/**
+          filters:
+            - StripPrefix=1
+
+        # 系统管理
+        - id: patent-system
+          uri: lb://patent-system
+          predicates:
+            - Path=/api/system/**
+          filters:
+            - StripPrefix=1
+
+        # 文件服务
+        - id: patent-file
+          uri: lb://patent-file
+          predicates:
+            - Path=/api/file/**
+          filters:
+            - StripPrefix=1

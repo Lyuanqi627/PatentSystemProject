@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.patent</groupId>
+        <artifactId>patent-platform</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>patent-common</artifactId>
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>patent-common-core</module>
+        <module>patent-common-security</module>
+        <module>patent-common-mybatis</module>
+        <module>patent-common-redis</module>
+    </modules>
+</project>
